@@ -1,97 +1,203 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+# Modulus Todo
 
-# Getting Started
+<p>
+  A clean React Native To-Do application with authentication,
+  task management, filtering, sorting, and a production backend.
+</p>
 
-> **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
 
-## Step 1: Start Metro
 
-First, you will need to run **Metro**, the JavaScript build tool for React Native.
+A mobile To-Do application built with React Native CLI and TypeScript. The application provides user authentication and task management with a Node.js, Express, and MongoDB backend.
 
-To start the Metro dev server, run the following command from the root of your React Native project:
+## Features
 
-```sh
-# Using npm
-npm start
+### Authentication
+- User registration
+- User login
+- JWT-based authentication
+- Protected task APIs
+- Logout
 
-# OR using Yarn
-yarn start
+### Task Management
+- Create a task
+- Add title and description
+- Select task date and time
+- Set deadline
+- Set priority
+- Select category
+- Mark task as completed
+- Delete tasks
+- View task status
+
+### Task Organization
+- Search tasks
+- Filter by status
+- Filter by category
+- Sort tasks
+- Overdue task handling
+- Task count display
+- 
+## Tech Stack
+
+### Mobile App
+- React Native CLI
+- TypeScript
+- React Navigation
+- Axios
+- AsyncStorage
+- React Native Paper / Native UI components
+
+### Backend
+- Node.js
+- Express.js
+- TypeScript
+- MongoDB
+- Mongoose
+- JWT
+- Zod
+- bcryptjs
+
+### Deployment
+- Backend: Render
+- Database: MongoDB Atlas
+
+## Application Flow
+
+```text
+React Native Android App
+          |
+          | HTTPS
+          ↓
+Render Backend API
+          |
+          ↓
+MongoDB Atlas
 ```
 
-## Step 2: Build and run your app
+## API
 
-With Metro running, open a new terminal window/pane from the root of your React Native project, and use one of the following commands to build and run your Android or iOS app:
+Production API:
 
-### Android
-
-```sh
-# Using npm
-npm run android
-
-# OR using Yarn
-yarn android
+```
+https://modulustodoserver.onrender.com/api
 ```
 
-### iOS
+Health check:
 
-For iOS, remember to install CocoaPods dependencies (this only needs to be run on first clone or after updating native deps).
-
-The first time you create a new project, run the Ruby bundler to install CocoaPods itself:
-
-```sh
-bundle install
+```
+https://modulustodoserver.onrender.com/api/health
 ```
 
-Then, and every time you update your native dependencies, run:
+## Project Structure
 
-```sh
-bundle exec pod install
+```text
+ModulusTodoMobile/
+│
+├── android/
+├── src/
+│   ├── components/
+│   ├── navigation/
+│   ├── screens/
+│   ├── services/
+│   └── ...
+├── screenshots/
+│   ├── login.png
+│   ├── home.png
+│   ├── add-task.png
+│   ├── category-filter.png
+│   ├── completed-task.png
+│   └── delete-confirmation.png
+│
+├── .gitignore
+├── App.tsx
+├── package.json
+├── package-lock.json
+├── tsconfig.json
+└── README.md
 ```
 
-For more information, please visit [CocoaPods Getting Started guide](https://guides.cocoapods.org/using/getting-started.html).
+## Getting Started
 
-```sh
-# Using npm
-npm run ios
+### Prerequisites
 
-# OR using Yarn
-yarn ios
+Make sure the following are installed:
+
+- Node.js
+- JDK
+- Android Studio
+- Android SDK
+- React Native CLI development environment
+
+### Install Dependencies
+
+```bash
+npm install
 ```
 
-If everything is set up correctly, you should see your new app running in the Android Emulator, iOS Simulator, or your connected device.
+### Start Metro
 
-This is one way to run your app — you can also build it directly from Android Studio or Xcode.
+```bash
+npx react-native start
+```
 
-## Step 3: Modify your app
+### Run on Android
 
-Now that you have successfully run the app, let's make changes!
+Connect an Android device or start an Android emulator.
 
-Open `App.tsx` in your text editor of choice and make some changes. When you save, your app will automatically update and reflect these changes — this is powered by [Fast Refresh](https://reactnative.dev/docs/fast-refresh).
+```bash
+npx react-native run-android
+```
 
-When you want to forcefully reload, for example to reset the state of your app, you can perform a full reload:
+### Production APK
 
-- **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Dev Menu**, accessed via <kbd>Ctrl</kbd> + <kbd>M</kbd> (Windows/Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (macOS).
-- **iOS**: Press <kbd>R</kbd> in iOS Simulator.
+A release APK is generated using:
 
-## Congratulations! :tada:
+```bash
+cd android
+./gradlew assembleRelease
+```
 
-You've successfully run and modified your React Native App. :partying_face:
+On Windows:
 
-### Now what?
+```powershell
+cd android
+.\gradlew assembleRelease
+```
 
-- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
-- If you're curious to learn more about React Native, check out the [docs](https://reactnative.dev/docs/getting-started).
+Generated APK:
 
-# Troubleshooting
+```
+android/app/build/outputs/apk/release/app-release.apk
+```
 
-If you're having issues getting the above steps to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
+The production APK connects to the deployed backend and does not require a local Node.js server.
 
-# Learn More
+## Testing
 
-To learn more about React Native, take a look at the following resources:
+The application was tested for:
 
-- [React Native Website](https://reactnative.dev) - learn more about React Native.
-- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
-- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
-- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
-- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+- User registration
+- User login
+- Task creation
+- Task editing/details
+- Task completion
+- Task deletion
+- Category filtering
+- Status filtering
+- Search
+- Sorting
+- Deadline and priority
+- Logout and login persistence
+- Backend API integration
+- MongoDB data persistence
+
+## Backend Repository
+
+The backend source code is maintained separately:
+
+https://github.com/kishanrabadiya2022/ModulusTodoServer
+
+## Author
+
+**Kishan Rabadiya**
+React Native / Frontend Developer
